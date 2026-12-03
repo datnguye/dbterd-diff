@@ -1,6 +1,6 @@
 # dbterd-diff
 
-A Rust command-line tool that compares two dbterd ERDs and writes a static HTML page and a markdown summary of what changed. Users get it with `pip install "dbterd[diff]"` and run it as `dbterd diff`.
+A Rust command-line tool that compares two dbterd ERDs and writes a static HTML page and a markdown summary of what changed. Users get it with `pip install dbterd-diff` and run it on the output of `dbterd run -t json`.
 
 - **Contract:** `docs/agentic/spec.md` (behaviour), `docs/agentic/ontology.md` (words; retired terms are banned), `docs/agentic/decisions/` (why), `docs/agentic/proposals/` (changes on the way in), `docs/agentic/practices/` (checklists every review walks). The approved look: `docs/mockup/erd-diff.html`.
 - **Spec first.** A `src/` change comes with a contract change and a test change; the Stop hook and `spec-guard` enforce it. A change a person sees updates the mockup first.

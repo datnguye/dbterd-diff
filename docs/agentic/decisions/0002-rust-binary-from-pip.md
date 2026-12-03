@@ -5,17 +5,17 @@
 
 ## Context
 
-`dbterd diff` must be opt-in: `pip install dbterd` leaves it out and `pip install "dbterd[diff]"` adds it. A pip extra can only add dependencies, so the code has to live in its own package. dbterd users already have pip, not Cargo.
+dbterd users already have pip, not Cargo. Most of them don't need to compare ERDs, so `pip install dbterd` leaves this tool out.
 
 ## Decision
 
 - The tool is written in Rust and published to PyPI as `dbterd-diff`, as wheels built by maturin (`bindings = "bin"`).
-- dbterd lists it in its `diff` extra and runs the `dbterd-diff` binary. Neither package imports the other.
+- It's separate from dbterd: neither package depends on, imports or runs the other. They only share the JSON files ([0003](0003-read-dbterd-json.md)).
 
 ## Consequences
 
-Users need no Rust toolchain on platforms with a wheel. Releases build one wheel per platform, and the first one must be on PyPI before dbterd can add the extra.
+Users need no Rust toolchain on platforms with a wheel. Each package releases on its own. Users run dbterd once per side, then `dbterd-diff`.
 
 ## Revisit when
 
-dbterd can load optional commands without a separate package.
+Users ask for a single command.
