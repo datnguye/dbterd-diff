@@ -1,6 +1,6 @@
 # dbterd-diff: product spec
 
-dbterd-diff compares two **ERDs** of the same dbt project, the **base** and the **head**, and writes what changed for a reviewer to read. It's the engine of `dbterd diff`.
+dbterd-diff compares two **ERDs** of the same dbt project, the **base** and the **head**, and writes what changed for a reviewer to read.
 
 ## Command
 
@@ -8,7 +8,7 @@ dbterd-diff compares two **ERDs** of the same dbt project, the **base** and the 
 dbterd-diff <base.json> <head.json> [output-dir]
 ```
 
-- `base.json` and `head.json` are ERD payloads, as written by `dbterd run -t json` ([0003](decisions/0003-read-dbterd-json.md)).
+- `base.json` and `head.json` are ERD payloads, as written by `dbterd run -t json` ([0003](decisions/0003-read-dbterd-json.md)). Both must be built the same way: the same options, and warehouse catalogs on both sides or neither ([0006](decisions/0006-separate-from-dbterd.md)).
 - `output-dir` defaults to the current directory and must exist. The command writes `erd-diff.html` and `erd-diff.md` there, replacing earlier ones.
 - Exit code 0 when both files are written, whether or not anything changed; 1 when a file can't be read, parsed or written, naming that file; 2 when the arguments are wrong, with the usage line.
 
