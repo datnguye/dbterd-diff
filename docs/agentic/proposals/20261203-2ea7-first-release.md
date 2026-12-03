@@ -22,8 +22,6 @@ Build everything in `docs/agentic/spec.md`, in this order:
 3. Lay out the diagram and write the page.
 4. Add CI (the checks in `CLAUDE.md`) and a release workflow that publishes wheels to PyPI on a tag.
 
-Then, in the dbterd repo: add the `diff` command and the `diff` extra. The extra has to wait for the first PyPI release, because dbterd's lock file can't resolve a package that doesn't exist.
-
 ## Spec change
 
 The whole of `docs/agentic/spec.md`.

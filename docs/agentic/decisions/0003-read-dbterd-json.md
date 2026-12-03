@@ -9,7 +9,7 @@ dbterd already handles every manifest version, relationship algorithm and select
 
 ## Decision
 
-The only input is 2 of those payloads. dbterd makes sure both sides were built the same way: the same options, and warehouse catalogs on both sides or neither.
+The only input is 2 of those payloads. Users export both the same way: the same options, and warehouse catalogs on both sides or neither.
 
 ## Consequences
 
