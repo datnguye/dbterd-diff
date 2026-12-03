@@ -1,0 +1,52 @@
+name: Sample
+
+on:
+  pull_request:
+    paths: [samples/**, .github/workflows/sample.yml]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  erd-diff:
+    runs-on: ubuntu-latest
+    env:
+      JAFFLE_SHOP: 5beb145b00f5465ec759cfcdd9745e858818cf95
+      DBT_PROFILES_DIR: ${{ github.workspace }}/samples
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install dbt==2.0.14 dbterd==1.36.0 dbterd-diff==0.1.0
+      - name: Compare jaffle-shop before and after the patch
+        run: |
+          git clone -q https://github.com/dbt-labs/jaffle-shop temp/jaffle-shop
+          cd temp/jaffle-shop
+          git checkout -q "$JAFFLE_SHOP"
+          dbt deps
+          export_erd() {
+            rm -rf target jaffle.duckdb
+            dbt build --vars '{load_source_data: true}' --write-catalog
+            dbterd run -ad target -t json -enf table -o .. -ofn "$1.json"
+          }
+          export_erd base
+          git apply ../../samples/jaffle-shop.patch
+          export_erd head
+          cd ..
+          dbterd-diff base.json head.json .
+          cat erd-diff.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        id: page
+        with:
+          path: temp/erd-diff.html
+          archive: false
+      - name: Comment
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGE: ${{ steps.page.outputs.artifact-url }}
+        run: |
+          printf '\n[Open the full diagram](%s)\n' "$PAGE" >> temp/erd-diff.md
+          gh pr comment ${{ github.event.number }} --body-file temp/erd-diff.md --edit-last --create-if-none

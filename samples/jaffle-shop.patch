@@ -1,0 +1,127 @@
+diff --git a/models/marts/daily_sales.sql b/models/marts/daily_sales.sql
+new file mode 100644
+index 0000000..252b66b
+--- /dev/null
++++ b/models/marts/daily_sales.sql
+@@ -0,0 +1,7 @@
++select
++    location_id,
++    cast(ordered_at as date) as sales_date,
++    count(*) as order_count,
++    sum(order_total) as revenue
++from {{ ref('orders') }}
++group by 1, 2
+diff --git a/models/marts/daily_sales.yml b/models/marts/daily_sales.yml
+new file mode 100644
+index 0000000..b1b0ac9
+--- /dev/null
++++ b/models/marts/daily_sales.yml
+@@ -0,0 +1,10 @@
++models:
++  - name: daily_sales
++    description: Sales per location and day.
++    columns:
++      - name: location_id
++        data_tests:
++          - relationships:
++              arguments:
++                to: ref('locations')
++                field: location_id
+diff --git a/models/marts/orders.yml b/models/marts/orders.yml
+index b6e1080..66a6ed7 100644
+--- a/models/marts/orders.yml
++++ b/models/marts/orders.yml
+@@ -31,6 +31,11 @@ models:
+           type: foreign
+           name: customer
+       - name: location_id
++        data_tests:
++          - relationships:
++              arguments:
++                to: ref('locations')
++                field: location_id
+         entity:
+           type: foreign
+           name: location
+diff --git a/models/marts/products.sql b/models/marts/products.sql
+index f276d29..34ed44e 100644
+--- a/models/marts/products.sql
++++ b/models/marts/products.sql
+@@ -2,7 +2,15 @@ with
+ 
+ products as (
+ 
+-    select * from {{ ref('stg_products') }}
++    select
++        product_id,
++        product_name,
++        product_type,
++        cast(product_price as double) as product_price,
++        is_food_item,
++        is_drink_item,
++        is_food_item and product_price > 10 as is_premium
++    from {{ ref('stg_products') }}
+ 
+ )
+ 
+diff --git a/models/marts/products.yml b/models/marts/products.yml
+index 1a8a3c3..41072e0 100644
+--- a/models/marts/products.yml
++++ b/models/marts/products.yml
+@@ -15,9 +15,6 @@ models:
+       - name: product_type
+         dimension:
+           type: categorical
+-      - name: product_description
+-        dimension:
+-          type: categorical
+       - name: is_food_item
+         dimension:
+           type: categorical
+diff --git a/models/marts/supplies.sql b/models/marts/supplies.sql
+deleted file mode 100644
+index 820cb8c..0000000
+--- a/models/marts/supplies.sql
++++ /dev/null
+@@ -1,9 +0,0 @@
+-with
+-
+-supplies as (
+-
+-    select * from {{ ref('stg_supplies') }}
+-
+-)
+-
+-select * from supplies
+diff --git a/models/marts/supplies.yml b/models/marts/supplies.yml
+deleted file mode 100644
+index 04fa493..0000000
+--- a/models/marts/supplies.yml
++++ /dev/null
+@@ -1,26 +0,0 @@
+-models:
+-  - name: supplies
+-    description: |
+-      Supplies dimension table. The grain of the table is one row per supply and product combination.
+-    semantic_model:
+-      enabled: true
+-    columns:
+-      - name: supply_uuid
+-        entity:
+-          type: primary
+-          name: supply
+-      - name: supply_id
+-        dimension:
+-          type: categorical
+-      - name: product_id
+-        dimension:
+-          type: categorical
+-      - name: supply_name
+-        dimension:
+-          type: categorical
+-      - name: supply_cost
+-        dimension:
+-          type: categorical
+-      - name: is_perishable_supply
+-        dimension:
+-          type: categorical
