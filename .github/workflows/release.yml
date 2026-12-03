@@ -12,8 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Check that the tag is the version in Cargo.toml
-        run: grep -qx "version = \"$GITHUB_REF_NAME\"" Cargo.toml
+      - name: Use the tag as the version
+        shell: bash
+        run: sed -i.bak "s/^version = .*/version = \"$GITHUB_REF_NAME\"/" Cargo.toml && rm Cargo.toml.bak
       - uses: PyO3/maturin-action@v1
         with:
           command: sdist
@@ -38,6 +39,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
+      - name: Use the tag as the version
+        shell: bash
+        run: sed -i.bak "s/^version = .*/version = \"$GITHUB_REF_NAME\"/" Cargo.toml && rm Cargo.toml.bak
       - uses: PyO3/maturin-action@v1
         with:
           target: ${{ matrix.target }}
