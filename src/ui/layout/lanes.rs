@@ -34,10 +34,10 @@ pub(super) fn add_lanes(
         }
         let mut previous = parent;
         let mut route = Vec::new();
-        for column in start + 1..end {
+        for (column, items) in groups[group].iter_mut().enumerate().take(end).skip(start + 1) {
             let lane = *lanes.entry((parent, status, column)).or_insert_with(|| {
                 sizes.push(Card::default());
-                groups[group][column].push(sizes.len() - 1);
+                items.push(sizes.len() - 1);
                 sizes.len() - 1
             });
             result.steps.push((previous, lane));
