@@ -1,0 +1,2145 @@
+{
+ "nodes": [
+  {
+   "id": "model.acme.dim_date",
+   "name": "dim_date",
+   "columns": [
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "calendar_date",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "fiscal_quarter",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "is_holiday",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_customer",
+   "name": "dim_customer",
+   "columns": [
+    {
+     "name": "customer_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "full_name",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "email",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "segment",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "country_code",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_product",
+   "name": "dim_product",
+   "columns": [
+    {
+     "name": "product_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "sku",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "title",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "category",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "unit_price",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_store",
+   "name": "dim_store",
+   "columns": [
+    {
+     "name": "store_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "store_name",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "city",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "opened_on",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_employee",
+   "name": "dim_employee",
+   "columns": [
+    {
+     "name": "employee_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "manager_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "full_name",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "role",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "hired_on",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_supplier",
+   "name": "dim_supplier",
+   "columns": [
+    {
+     "name": "supplier_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "supplier_name",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "rating",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_warehouse",
+   "name": "dim_warehouse",
+   "columns": [
+    {
+     "name": "warehouse_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "city",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "capacity",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_campaign",
+   "name": "dim_campaign",
+   "columns": [
+    {
+     "name": "campaign_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "campaign_name",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "budget",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_channel",
+   "name": "dim_channel",
+   "columns": [
+    {
+     "name": "channel_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "channel_name",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_currency",
+   "name": "dim_currency",
+   "columns": [
+    {
+     "name": "currency_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "iso_code",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "symbol",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_promotion",
+   "name": "dim_promotion",
+   "columns": [
+    {
+     "name": "promotion_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "code",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "discount_pct",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_account",
+   "name": "dim_account",
+   "columns": [
+    {
+     "name": "account_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "primary_contact_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "account_name",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "tier",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.dim_contact",
+   "name": "dim_contact",
+   "columns": [
+    {
+     "name": "contact_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "account_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "email",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "phone",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_orders",
+   "name": "fct_orders",
+   "columns": [
+    {
+     "name": "orders_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "promotion_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "currency_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "store_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "customer_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_order_items",
+   "name": "fct_order_items",
+   "columns": [
+    {
+     "name": "order_items_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "orders_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "product_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_payments",
+   "name": "fct_payments",
+   "columns": [
+    {
+     "name": "payments_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "orders_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "currency_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "customer_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_shipments",
+   "name": "fct_shipments",
+   "columns": [
+    {
+     "name": "shipments_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "orders_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "customer_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "warehouse_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_returns",
+   "name": "fct_returns",
+   "columns": [
+    {
+     "name": "returns_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "product_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "customer_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_inventory_daily",
+   "name": "fct_inventory_daily",
+   "columns": [
+    {
+     "name": "inventory_daily_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "warehouse_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "product_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_purchase_orders",
+   "name": "fct_purchase_orders",
+   "columns": [
+    {
+     "name": "purchase_orders_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "employee_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "warehouse_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "supplier_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_web_sessions",
+   "name": "fct_web_sessions",
+   "columns": [
+    {
+     "name": "web_sessions_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "channel_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "customer_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_ad_spend",
+   "name": "fct_ad_spend",
+   "columns": [
+    {
+     "name": "ad_spend_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "currency_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "channel_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "campaign_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_email_sends",
+   "name": "fct_email_sends",
+   "columns": [
+    {
+     "name": "email_sends_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "customer_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "campaign_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_support_tickets",
+   "name": "fct_support_tickets",
+   "columns": [
+    {
+     "name": "support_tickets_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "employee_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "customer_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_store_visits",
+   "name": "fct_store_visits",
+   "columns": [
+    {
+     "name": "store_visits_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "employee_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "store_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_subscriptions",
+   "name": "fct_subscriptions",
+   "columns": [
+    {
+     "name": "subscriptions_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "product_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "account_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.fct_invoices",
+   "name": "fct_invoices",
+   "columns": [
+    {
+     "name": "invoices_key",
+     "data_type": "bigint",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "date_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "currency_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "account_key",
+     "data_type": "bigint",
+     "is_primary_key": false,
+     "is_foreign_key": true
+    },
+    {
+     "name": "quantity",
+     "data_type": "integer",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "amount",
+     "data_type": "numeric(18,2)",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "loaded_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_shopify_orders",
+   "name": "stg_shopify_orders",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_shopify_customers",
+   "name": "stg_shopify_customers",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_stripe_charges",
+   "name": "stg_stripe_charges",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_stripe_refunds",
+   "name": "stg_stripe_refunds",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_hubspot_contacts",
+   "name": "stg_hubspot_contacts",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_hubspot_deals",
+   "name": "stg_hubspot_deals",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_zendesk_tickets",
+   "name": "stg_zendesk_tickets",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_zendesk_users",
+   "name": "stg_zendesk_users",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_ga4_events",
+   "name": "stg_ga4_events",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_google_ads_clicks",
+   "name": "stg_google_ads_clicks",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_meta_ads_insights",
+   "name": "stg_meta_ads_insights",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_netsuite_bills",
+   "name": "stg_netsuite_bills",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_workday_people",
+   "name": "stg_workday_people",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  },
+  {
+   "id": "model.acme.stg_segment_tracks",
+   "name": "stg_segment_tracks",
+   "columns": [
+    {
+     "name": "id",
+     "data_type": "varchar",
+     "is_primary_key": true,
+     "is_foreign_key": false
+    },
+    {
+     "name": "source_status",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "created_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "updated_at",
+     "data_type": "timestamp",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    },
+    {
+     "name": "payload",
+     "data_type": "varchar",
+     "is_primary_key": false,
+     "is_foreign_key": false
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from_id": "model.acme.fct_orders",
+   "to_id": "model.acme.dim_customer",
+   "from_columns": [
+    "customer_key"
+   ],
+   "to_columns": [
+    "customer_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_orders",
+   "to_id": "model.acme.dim_store",
+   "from_columns": [
+    "store_key"
+   ],
+   "to_columns": [
+    "store_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_orders",
+   "to_id": "model.acme.dim_currency",
+   "from_columns": [
+    "currency_key"
+   ],
+   "to_columns": [
+    "currency_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_orders",
+   "to_id": "model.acme.dim_promotion",
+   "from_columns": [
+    "promotion_key"
+   ],
+   "to_columns": [
+    "promotion_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_orders",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_order_items",
+   "to_id": "model.acme.dim_product",
+   "from_columns": [
+    "product_key"
+   ],
+   "to_columns": [
+    "product_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_order_items",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_payments",
+   "to_id": "model.acme.dim_customer",
+   "from_columns": [
+    "customer_key"
+   ],
+   "to_columns": [
+    "customer_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_payments",
+   "to_id": "model.acme.dim_currency",
+   "from_columns": [
+    "currency_key"
+   ],
+   "to_columns": [
+    "currency_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_payments",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_shipments",
+   "to_id": "model.acme.dim_warehouse",
+   "from_columns": [
+    "warehouse_key"
+   ],
+   "to_columns": [
+    "warehouse_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_shipments",
+   "to_id": "model.acme.dim_customer",
+   "from_columns": [
+    "customer_key"
+   ],
+   "to_columns": [
+    "customer_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_shipments",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_returns",
+   "to_id": "model.acme.dim_customer",
+   "from_columns": [
+    "customer_key"
+   ],
+   "to_columns": [
+    "customer_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_returns",
+   "to_id": "model.acme.dim_product",
+   "from_columns": [
+    "product_key"
+   ],
+   "to_columns": [
+    "product_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_returns",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_inventory_daily",
+   "to_id": "model.acme.dim_product",
+   "from_columns": [
+    "product_key"
+   ],
+   "to_columns": [
+    "product_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_inventory_daily",
+   "to_id": "model.acme.dim_warehouse",
+   "from_columns": [
+    "warehouse_key"
+   ],
+   "to_columns": [
+    "warehouse_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_inventory_daily",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_purchase_orders",
+   "to_id": "model.acme.dim_supplier",
+   "from_columns": [
+    "supplier_key"
+   ],
+   "to_columns": [
+    "supplier_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_purchase_orders",
+   "to_id": "model.acme.dim_warehouse",
+   "from_columns": [
+    "warehouse_key"
+   ],
+   "to_columns": [
+    "warehouse_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_purchase_orders",
+   "to_id": "model.acme.dim_employee",
+   "from_columns": [
+    "employee_key"
+   ],
+   "to_columns": [
+    "employee_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_purchase_orders",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_web_sessions",
+   "to_id": "model.acme.dim_customer",
+   "from_columns": [
+    "customer_key"
+   ],
+   "to_columns": [
+    "customer_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_web_sessions",
+   "to_id": "model.acme.dim_channel",
+   "from_columns": [
+    "channel_key"
+   ],
+   "to_columns": [
+    "channel_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_web_sessions",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_ad_spend",
+   "to_id": "model.acme.dim_campaign",
+   "from_columns": [
+    "campaign_key"
+   ],
+   "to_columns": [
+    "campaign_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_ad_spend",
+   "to_id": "model.acme.dim_channel",
+   "from_columns": [
+    "channel_key"
+   ],
+   "to_columns": [
+    "channel_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_ad_spend",
+   "to_id": "model.acme.dim_currency",
+   "from_columns": [
+    "currency_key"
+   ],
+   "to_columns": [
+    "currency_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_ad_spend",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_email_sends",
+   "to_id": "model.acme.dim_campaign",
+   "from_columns": [
+    "campaign_key"
+   ],
+   "to_columns": [
+    "campaign_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_email_sends",
+   "to_id": "model.acme.dim_customer",
+   "from_columns": [
+    "customer_key"
+   ],
+   "to_columns": [
+    "customer_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_email_sends",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_support_tickets",
+   "to_id": "model.acme.dim_customer",
+   "from_columns": [
+    "customer_key"
+   ],
+   "to_columns": [
+    "customer_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_support_tickets",
+   "to_id": "model.acme.dim_employee",
+   "from_columns": [
+    "employee_key"
+   ],
+   "to_columns": [
+    "employee_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_support_tickets",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_store_visits",
+   "to_id": "model.acme.dim_store",
+   "from_columns": [
+    "store_key"
+   ],
+   "to_columns": [
+    "store_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_store_visits",
+   "to_id": "model.acme.dim_employee",
+   "from_columns": [
+    "employee_key"
+   ],
+   "to_columns": [
+    "employee_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_store_visits",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_subscriptions",
+   "to_id": "model.acme.dim_account",
+   "from_columns": [
+    "account_key"
+   ],
+   "to_columns": [
+    "account_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_subscriptions",
+   "to_id": "model.acme.dim_product",
+   "from_columns": [
+    "product_key"
+   ],
+   "to_columns": [
+    "product_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_subscriptions",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_invoices",
+   "to_id": "model.acme.dim_account",
+   "from_columns": [
+    "account_key"
+   ],
+   "to_columns": [
+    "account_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_invoices",
+   "to_id": "model.acme.dim_currency",
+   "from_columns": [
+    "currency_key"
+   ],
+   "to_columns": [
+    "currency_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_invoices",
+   "to_id": "model.acme.dim_date",
+   "from_columns": [
+    "date_key"
+   ],
+   "to_columns": [
+    "date_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_order_items",
+   "to_id": "model.acme.fct_orders",
+   "from_columns": [
+    "orders_key"
+   ],
+   "to_columns": [
+    "orders_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_payments",
+   "to_id": "model.acme.fct_orders",
+   "from_columns": [
+    "orders_key"
+   ],
+   "to_columns": [
+    "orders_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.fct_shipments",
+   "to_id": "model.acme.fct_orders",
+   "from_columns": [
+    "orders_key"
+   ],
+   "to_columns": [
+    "orders_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.dim_employee",
+   "to_id": "model.acme.dim_employee",
+   "from_columns": [
+    "manager_key"
+   ],
+   "to_columns": [
+    "employee_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.dim_account",
+   "to_id": "model.acme.dim_contact",
+   "from_columns": [
+    "primary_contact_key"
+   ],
+   "to_columns": [
+    "contact_key"
+   ],
+   "cardinality": "n1"
+  },
+  {
+   "from_id": "model.acme.dim_contact",
+   "to_id": "model.acme.dim_account",
+   "from_columns": [
+    "account_key"
+   ],
+   "to_columns": [
+    "account_key"
+   ],
+   "cardinality": "n1"
+  }
+ ]
+}

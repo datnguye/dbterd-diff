@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    tags: ['*']
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag is the version in Cargo.toml
+        run: grep -qx "version = \"$GITHUB_REF_NAME\"" Cargo.toml
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source
+          path: dist
+
+  wheels:
+    needs: source
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64, libc: auto }
+          - { os: ubuntu-latest, target: aarch64, libc: auto }
+          - { os: ubuntu-latest, target: x86_64, libc: musllinux_1_2 }
+          - { os: ubuntu-latest, target: aarch64, libc: musllinux_1_2 }
+          - { os: macos-latest, target: x86_64 }
+          - { os: macos-latest, target: aarch64 }
+          - { os: windows-latest, target: x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.libc }}
+          args: --release --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.os }}-${{ matrix.target }}-${{ matrix.libc }}
+          path: dist
+
+  publish:
+    needs: wheels
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1

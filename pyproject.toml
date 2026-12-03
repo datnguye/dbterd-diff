@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "dbterd-diff"
+description = "Show what changed between two dbterd ERDs"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dynamic = ["version"]
+urls = { Repository = "https://github.com/datnguye/dbterd-diff" }
+
+[tool.maturin]
+bindings = "bin"

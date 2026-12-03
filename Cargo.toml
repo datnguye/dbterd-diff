@@ -1,0 +1,15 @@
+[package]
+name = "dbterd-diff"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Show what changed between 2 dbterd ERDs"
+repository = "https://github.com/datnguye/dbterd-diff"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+strip = true
